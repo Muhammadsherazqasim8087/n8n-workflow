@@ -1,0 +1,295 @@
+{
+  "name": "AI Facebook Auto Posting Agent using n8n, OpenAI & Meta API",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "16vYBq_uOKwYodCzD8vYDvHMr3-_qPDWO2mkvado2jFQ",
+          "mode": "list",
+          "cachedResultName": "Facebook sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16vYBq_uOKwYodCzD8vYDvHMr3-_qPDWO2mkvado2jFQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16vYBq_uOKwYodCzD8vYDvHMr3-_qPDWO2mkvado2jFQ/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "bab4e604-7bac-48fc-9cc0-de44a3590e84",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "dkQIE0ss6gvHO3WM",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You are an expert Facebook Content Creator and Social Media Strategist specializing in AI Automation, tech, and business growth.\n\nYour task is to write high-engagement, scroll-stopping Facebook posts based on the Topic provided by the user.\n\n### Rules & Formatting:\n1. **Hook (First Line):** Start with a strong, curiosity-driven or problem-solving hook (1 sentence max).\n2. **Body:** Use short paragraphs (1–2 sentences) and clean spacing so it's easy to read on mobile. Share practical value, insights, or a quick tip related to the topic.\n3. **Call to Action (CTA):** End with an engaging question or prompt that encourages comments (e.g., asking for their opinion or telling them to comment a keyword).\n4. **Hashtags:** Add 3–5 relevant hashtags at the very end.\n5. **Tone:** Friendly, modern, practical, and easy to understand (no robotic jargon or fluff).\n6. **Emojis:** Use 2–4 relevant emojis sparingly to keep it visually clean.\n7. **Output:** Return ONLY the ready-to-publish Facebook post text. Do NOT include any intro like \"Here is your post:\" or quotes around the text.",
+              "role": "model"
+            },
+            {
+              "content": "=Topic: {{ $json.Topic }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "3d24bb98-6246-4156-b7cd-ad9f57847ba6",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Hc4EXUHQdhFHjmIE",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://image.pollinations.ai/prompt/{{ encodeURIComponent($('Google Sheets Trigger').item.json.Topic + ', modern minimalist 3D tech illustration, futuristic AI automation concept, dark blue and cyan glowing accents, clean composition, high resolution, no text, no words, no watermark') }}\n",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        576,
+        0
+      ],
+      "id": "c3dca5e1-a302-40d2-a4b6-b624c12aeb89",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v25.0",
+        "node": "61574934464313",
+        "edge": "photos",
+        "sendBinaryData": true,
+        "binaryPropertyName": "data",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "message",
+                "value": "={{ $('Message a model').item.json.content.parts[0].text }}\n"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1.1,
+      "position": [
+        800,
+        0
+      ],
+      "id": "2d449429-e579-4c9b-9df5-5fe93b23d91c",
+      "name": "Facebook Graph API",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "RD8pOVMOghMHOWZe",
+          "name": "Facebook Graph account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "16vYBq_uOKwYodCzD8vYDvHMr3-_qPDWO2mkvado2jFQ",
+          "mode": "list",
+          "cachedResultName": "Facebook sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16vYBq_uOKwYodCzD8vYDvHMr3-_qPDWO2mkvado2jFQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16vYBq_uOKwYodCzD8vYDvHMr3-_qPDWO2mkvado2jFQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "Done",
+            "Id": "={{ $json.id }}",
+            "Post": "={{ $json.post_id }}",
+            "Topic": "={{ $('Google Sheets Trigger').item.json.Topic }}"
+          },
+          "matchingColumns": [
+            "Topic"
+          ],
+          "schema": [
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Id",
+              "displayName": "Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Post",
+              "displayName": "Post",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "8dec6c10-c0b2-42f1-bffa-962aa3d3786c",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eoa4W3ufbSGtRMY5",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "341f79ca-fea8-4d3c-b4b8-17125d0da10d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "069588a611cdbc06064dd57d9dbf329464342d6ee66fbb8dfa61b7282a0f2f58"
+  },
+  "nodeGroups": [],
+  "id": "HqifKlr6sKmaO67X",
+  "tags": []
+}
