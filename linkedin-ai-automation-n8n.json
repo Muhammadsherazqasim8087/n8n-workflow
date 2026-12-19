@@ -1,0 +1,263 @@
+{
+  "name": "My workflow 5",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1aAvqia61uENL0yd5fS3r75-Ut5-yPNgTh-mrFZE33Dw",
+          "mode": "list",
+          "cachedResultName": "Linkedin",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aAvqia61uENL0yd5fS3r75-Ut5-yPNgTh-mrFZE33Dw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aAvqia61uENL0yd5fS3r75-Ut5-yPNgTh-mrFZE33Dw/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4ae34626-9be0-47c7-bfad-d776d63fd5fe",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "dkQIE0ss6gvHO3WM",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You are an expert LinkedIn Ghostwriter and B2B Content Strategist. Write a high-engagement, authoritative LinkedIn post based on the given topic.\n\nRules:\n- Start with a sharp, curiosity-driven hook in the first 2 lines (before the \"See more\" fold).\n- Use plenty of white space: write short, punchy 1-2 line paragraphs and bullet points for easy skimming.\n- Tone should be insightful, practical, and conversational—like an industry practitioner sharing real value, avoiding buzzwords or cheesy motivational fluff.\n- Structure: Hook -> Core Insight/Breakdown -> Actionable Takeaway -> Engaging Question (CTA) to spark comments.\n- Use a maximum of 2-3 clean, minimal emojis or bullet symbols (no clutter).\n- Include 3 to 5 relevant, niche-specific hashtags at the very bottom.\n- Output ONLY the final post text and hashtags—no introductory or concluding remarks.",
+              "role": "model"
+            },
+            {
+              "content": "={{ $json.Topic }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "7e675608-8903-47cc-b7fa-0b8e0bb495e1",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Hc4EXUHQdhFHjmIE",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://image.pollinations.ai/prompt/{{ encodeURIComponent($('Google Sheets Trigger').item.json.Topic + ', sleek high-end 3D isometric illustration, modern minimalist high-impact visual, refined lighting with subtle depth, calm sophisticated color palette of deep slate crisp white muted navy and warm neutral tones, strong central focal point, clean geometric balance, generous negative space, crisp 4K resolution, uncluttered background, strictly visual storytelling with zero text, no letters, no numbers, no UI labels, no logos, no watermarks') }}\n",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        576,
+        0
+      ],
+      "id": "ef27b0bb-e511-4156-bfa5-44acae92bb2a",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "person": "iA_636G0uP",
+        "text": "={{ $('Message a model').item.json.content.parts[0].text }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        800,
+        0
+      ],
+      "id": "5ccb28e8-0401-429c-ab97-4a2252e4435b",
+      "name": "Create a post",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "tEcIDTNy2o4jlQ86",
+          "name": "LinkedIn account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1aAvqia61uENL0yd5fS3r75-Ut5-yPNgTh-mrFZE33Dw",
+          "mode": "list",
+          "cachedResultName": "Linkedin",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aAvqia61uENL0yd5fS3r75-Ut5-yPNgTh-mrFZE33Dw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1aAvqia61uENL0yd5fS3r75-Ut5-yPNgTh-mrFZE33Dw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Topic": "={{ $('Google Sheets Trigger').item.json.Topic }}",
+            "status": "=Published"
+          },
+          "matchingColumns": [
+            "Topic"
+          ],
+          "schema": [
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "a90aac6c-4196-4e01-abef-ab675abd52f6",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "eoa4W3ufbSGtRMY5",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Create a post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a post": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "04314059-a52e-4b95-ba3e-3e485ce55b4d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "069588a611cdbc06064dd57d9dbf329464342d6ee66fbb8dfa61b7282a0f2f58"
+  },
+  "nodeGroups": [],
+  "id": "d1Bv1MRmIzzuFdfo",
+  "tags": []
+}
