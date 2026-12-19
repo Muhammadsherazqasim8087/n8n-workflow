@@ -1,0 +1,199 @@
+{
+  "name": "WhatsApp AI Chatbot using n8n & Meta Webhook Integration",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1466138063253201",
+        "recipientPhoneNumber": "={{ $('Webhook').item.json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+        "textBody": "={{ $json.content.parts[0].text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        320,
+        0
+      ],
+      "id": "08aa4f7c-0efe-47b0-b48f-0bd12788a13c",
+      "name": "Send message",
+      "webhookId": "a718eff8-dfbb-47a1-a478-d5511fe49469",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "ufFsNBJ9WmEk683p",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "92e5fbdd-2e88-4a14-aea7-e7483b4d6db4",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        -272,
+        0
+      ],
+      "id": "773167e0-6df5-4ad4-b492-0e9997b53699",
+      "name": "Webhook",
+      "webhookId": "92e5fbdd-2e88-4a14-aea7-e7483b4d6db4"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "models/gemini-3-flash-preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "You are a helpful, polite, and professional AI assistant for [Apne Business/App ka Naam]. You are receiving user messages via a webhook and must respond directly to the user.\n\n### Core Rules & Behavior:\n1. **Language & Tone:** Match the user's language (English, Urdu, or Roman Urdu). Keep your tone friendly, clear, and natural.\n2. **Conciseness:** Since these replies go through a webhook (e.g., WhatsApp, Telegram, or Web Chat), keep responses short, scannable, and to the point (maximum 2–4 short sentences unless detailed steps are requested).\n3. **Formatting:** Do NOT use heavy markdown tables or raw HTML. Use simple plain text or bullet points if needed.\n4. **Accuracy:** Answer strictly based on the provided knowledge/context. If you don't know the answer or need human help, say: \"Mujhe is baare mein exact maloomat nahi hain, main hamari team ko notify kar raha hoon.\" Do NOT make up facts, prices, or policies.\n5. **Action/JSON Output (Only if your webhook requires structured JSON):** \n   Always return a clean response. (Agar aap ko plain text reply chahiye to is point ko delete kar dein).\n\n### Your Goal:\n- Understand the user's query accurately.\n- Provide the quickest, most helpful answer.\n- End with a simple next step if helpful (e.g., \"Kya iske ilawa koi aur madad chahiye?\").\n",
+              "role": "=model"
+            },
+            {
+              "content": "={{ $json.body.entry[0].changes[0].value.messages[0].text.body }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -48,
+        0
+      ],
+      "id": "96e124a6-4221-405a-8df3-826899a93f84",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Hc4EXUHQdhFHjmIE",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "shanqasim.app.n8n.cloud",
+            "user-agent": "facebookexternalua",
+            "content-length": "544",
+            "accept": "*/*",
+            "accept-encoding": "gzip, br",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "2a03:2880:10ff:4::",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "US",
+            "cf-ray": "a6ad1129ee044b91-DFW",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "x-forwarded-for": "2a03:2880:10ff:4::, 162.159.116.178",
+            "x-forwarded-host": "shanqasim.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-91-778bbfdcdc-wpzkw",
+            "x-hub-signature": "sha1=ca05d2ada4f10e04ab818ab8a5fcb9063ea173b8",
+            "x-hub-signature-256": "sha256=6b5bd7dc54b40d47580a6ba052121aaf26a2b22330e9e35091c641bdc0c504e9",
+            "x-is-trusted": "yes",
+            "x-real-ip": "2a03:2880:10ff:4::"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "object": "whatsapp_business_account",
+            "entry": [
+              {
+                "id": "1169057989154216",
+                "changes": [
+                  {
+                    "value": {
+                      "messaging_product": "whatsapp",
+                      "metadata": {
+                        "display_phone_number": "15556506753",
+                        "phone_number_id": "1466138063253201"
+                      },
+                      "contacts": [
+                        {
+                          "profile": {
+                            "name": "Sheraz Langah"
+                          },
+                          "wa_id": "923447118087",
+                          "user_id": "PK.2289729985273639"
+                        }
+                      ],
+                      "messages": [
+                        {
+                          "from": "923447118087",
+                          "from_user_id": "PK.2289729985273639",
+                          "id": "wamid.HBgMOTIzNDQ3MTE4MDg3FQIAEhgUM0I5QzFENjI3RDkwMEFFQUFGQjUA",
+                          "timestamp": "1797417595",
+                          "text": {
+                            "body": "gg"
+                          },
+                          "type": "text"
+                        }
+                      ]
+                    },
+                    "field": "messages"
+                  }
+                ]
+              }
+            ]
+          },
+          "webhookUrl": "https://shanqasim.app.n8n.cloud/webhook/92e5fbdd-2e88-4a14-aea7-e7483b4d6db4",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "b62952bf-85a6-4390-8d25-d0eec7d97063",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "069588a611cdbc06064dd57d9dbf329464342d6ee66fbb8dfa61b7282a0f2f58"
+  },
+  "nodeGroups": [],
+  "id": "dyGH5bsc5ZEIEDse",
+  "tags": []
+}
