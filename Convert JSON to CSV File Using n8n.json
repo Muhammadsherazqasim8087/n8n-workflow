@@ -1,0 +1,78 @@
+{
+  "name": "Convert JSON to CSV File Using n8n",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0b972b4e-ddde-4b50-989a-24ffe30c863b",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://learn.app.n8n.cloud/webhook/countries",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "aee2f654-394a-4993-bad5-64beea2f0d26",
+      "name": "GetCountries"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "c19e388b-2f49-4cb8-9383-0f2c37e9767c",
+      "name": "ConvertToCSV"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "GetCountries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GetCountries": {
+      "main": [
+        [
+          {
+            "node": "ConvertToCSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "9bbe875a-a07e-49e4-bd97-ff6a9d9cf344",
+  "meta": {
+    "instanceId": "3ff29999273688d4edf9b6a3f875a6606e033825dc9e0f8502b24e468dd0c798"
+  },
+  "id": "Dm6ypr57CuABDLT3",
+  "tags": []
+}
